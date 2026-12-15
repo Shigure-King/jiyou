@@ -1260,10 +1260,21 @@ function paintRings(ctx,base,dest,g,time,blend) {
         if(valid()&&this.active!==line&&Math.abs(this.position-a.currentTime)>.03)
           a.currentTime=this.position;
       };
-      let last=performance.now(),clock=this.position;
+      let last=performance.now(),clock=this.position,frame=0;
+      job.signal.addEventListener('abort',()=>cancelAnimationFrame(frame),{once:true});
       const ready=()=>{
         if(!valid()||a.paused||a.seeking||a.readyState<2)return;
-        if(!this.active)this.select(line);
+        // WebKit may announce 'playing' while still fetching a later WAV range.
+        // Wait for actual time advancement before silencing the other candidate.
+        if(!this.active){
+          if(a.currentTime<=0 || Math.abs(a.currentTime-clock)<.001){
+            cancelAnimationFrame(frame);
+            frame=requestAnimationFrame(ready);
+            return;
+          }
+          cancelAnimationFrame(frame);
+          this.select(line);
+        }
         if(this.active===line){
           last=performance.now();
           clock=a.currentTime;
@@ -1272,6 +1283,7 @@ function paintRings(ctx,base,dest,g,time,blend) {
       };
       on('loadedmetadata',seek);
       on('playing',ready);
+      on('timeupdate',()=>{if(!this.active)ready()});
       on('error',()=>{if(a.error)fail()});
       on('waiting',()=>{if(this.active===line)this.emit('waiting')});
       on('pause',()=>{
