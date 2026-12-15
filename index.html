@@ -53,7 +53,16 @@ h1 .line+.line{font-size:7.38cqw;letter-spacing:.048em;margin-top:1.9cqw}
 .split{white-space:pre}
 .letter{display:inline-block;transform-origin:50% 65%;white-space:pre;vertical-align:baseline}
 .subtitle{display:flex;align-items:center;gap:2.6cqw;font:700 4.56cqw/1.25 var(--font-display);letter-spacing:.065em}
-#number{display:inline-block;background:var(--ink);color:#fff;font:normal 3.05cqw/.99 var(--font-meta);letter-spacing:.03em;padding:.38cqw 1.12cqw .25cqw;-webkit-text-stroke:0}
+/* Fade each flying glyph in its own coordinates so the entrance stays unclipped. */
+#cover h1,#cover .subtitle{color:#656b73}
+@media (forced-colors:none){
+  #cover :is(h1,.subtitle) .letter{
+    --mist:linear-gradient(177deg,#0004,#000c 48%,#000 88%);
+    -webkit-mask-image:var(--mist);
+    mask-image:var(--mist);
+  }
+}
+#number{display:inline-block;background:linear-gradient(165deg,#8e969fc9,#626971e6);color:#f5f7fa;font:normal 3.05cqw/.99 var(--font-meta);letter-spacing:.03em;padding:.38cqw 1.12cqw .25cqw;-webkit-text-stroke:0}
 .name{display:flex;align-items:center;margin:3.15cqh 0 0 -3cqw;gap:2.15cqw;padding:1.1cqw 3cqw;text-align:left;font:400 4.65cqw/1.36 var(--font-body);color:#778fa7;text-shadow:0 0 4px #fff,0 0 9px #fff;-webkit-text-stroke:.036em}
 .name .letter{display:block;width:fit-content}
 #cue{font:400 4.6cqw/1 'Times New Roman',serif;-webkit-text-stroke:0;animation:east 2.9s ease-in-out infinite}
@@ -375,8 +384,8 @@ h1 .line+.line{font-size:7.38cqw;letter-spacing:.048em;margin-top:1.9cqw}
   margin-top:3.8cqh;
   white-space:nowrap;
 }
-.echo-korean {
-  font:700 max(13px,3.6cqw)/1.52 var(--font-display);
+.echo-subtitle {
+  font:400 max(13px,3.6cqw)/1.52 var(--font-meta);
   margin:2.6cqw 0 0;
   color:var(--echo-light);
   letter-spacing:.13em;
@@ -527,7 +536,7 @@ h1 .line+.line{font-size:7.38cqw;letter-spacing:.048em;margin-top:1.9cqw}
   .echoes {padding-top:max(3.6cqh,env(safe-area-inset-top))}
   #reviews #echo-title {font-size:9.2cqw;margin-top:2.2cqh}
   .echo-controls {margin-top:5.4cqh}
-  .echo-korean {margin-top:2cqw;font-size:3.2cqw}
+  .echo-subtitle {margin-top:2cqw;font-size:max(13px,3.2cqw)}
   .echo-stamp {width:21cqw;right:-.8cqw;bottom:-8.7cqw}
   #echo-state {margin-top:5cqh}
   #echo-state svg {width:17cqw}
@@ -652,17 +661,17 @@ h1 .line+.line{font-size:7.38cqw;letter-spacing:.048em;margin-top:1.9cqw}
 .voice-point[aria-busy=true] span{animation:waitAudio .75s ease-in-out infinite alternate}
 @media(hover:hover){.voice-point:hover span{color:#315f83}}
 @keyframes waitAudio{to{opacity:.45}}
-.voice-player{display:grid;align-items:center;grid-template-columns:1fr auto;grid-template-rows:44px 32px;margin-top:.25cqh}
-.voice-heading{display:flex;align-items:baseline;gap:2.8cqw;letter-spacing:.095em;font:400 max(17px,4.55cqw)/1.2 var(--print)}
-.track-index{font:italic 400 max(15px,4.15cqw)/1 var(--font-meta);color:#708ba4}
-.track-index:after{content:"/";margin-left:2.6cqw;font-weight:400;font-style:normal;color:#9fb1be}
-#track-name[lang=en]{font:italic 1.17em/1.15 var(--font-meta);letter-spacing:.02em}
+.voice-player{display:grid;align-items:center;grid-template-columns:1fr auto;grid-template-rows:44px 32px;margin-top:.25cqh;font:400 max(16px,4.55cqw)/1.2 "Helvetica Neue",Arial,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.voice-heading{display:flex;align-items:baseline;gap:2.5cqw;white-space:nowrap}
+.track-index{font-size:.8em;letter-spacing:.06em;color:#708ba4}
+.track-index:after{content:"/";margin-left:2.5cqw;color:#9fb1be}
+#track-name{font-weight:500;letter-spacing:.018em}
 .transport{display:flex;align-items:center;margin-right:-2.8cqw}
 .transport button{width:max(44px,11cqw);height:44px;color:#465e72}
 .transport svg{width:clamp(17px,4.8cqw,23px);height:auto;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round}
 .transport button:active{opacity:.65}
-#voice-toggle{font:italic max(16px,4.55cqw)/1 var(--font-meta);width:max(52px,14cqw)}
-.voice-time{grid-column:1/-1;display:flex;align-items:center;gap:3cqw;color:#586f83;font:400 max(11px,3.1cqw)/1 var(--font-meta);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#voice-toggle{font-size:.92em;font-weight:500;letter-spacing:.02em;width:max(52px,14cqw)}
+.voice-time{grid-column:1/-1;display:flex;align-items:center;gap:3cqw;color:#586f83;font-size:max(11px,3.1cqw);letter-spacing:.04em}
 #voice-seek{height:36px;margin:0;padding:0;appearance:none;-webkit-appearance:none;flex:1;min-width:0;cursor:pointer;touch-action:pan-y;border:none;background:linear-gradient(to right,#6e90ab var(--at,0%),#bfcbd3 var(--at,0%)) center/100% 1px no-repeat}
 #voice-seek::-webkit-slider-thumb{appearance:none;width:9px;height:9px;border:0;border-radius:50%;background:#829fb9}
 #voice-seek::-moz-range-thumb{width:9px;height:9px;border:0;border-radius:50%;background:#829fb9}
@@ -1784,7 +1793,7 @@ function paintRings(ctx,base,dest,g,time,blend) {
             <button type="button" id="echo-compose" aria-haspopup="dialog">留下一片雪</button>
           </div>
           <h2 id="echo-title" tabindex="-1">落在雪里的回音</h2>
-          <p class="echo-korean" lang="ko">눈 속에 남겨진 목소리</p>
+          <p class="echo-subtitle" lang="en">echos in the snow</p>
           <svg class="echo-stamp" aria-hidden="true" viewBox="0 0 122 90" fill="none">
             <defs><path id="echo-arc" d="M51 43a27 27 0 1 1 54 0a27 27 0 1 1-54 0"/></defs>
             <g stroke="currentColor" stroke-width=".8">
